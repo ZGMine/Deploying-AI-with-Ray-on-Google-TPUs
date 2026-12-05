@@ -85,7 +85,11 @@
 % \addbibresource{sample.bib} % Appel de ton fichier de références
 
 % Définition simple du langage YAML pour le package listings
-\usepackage{minted} %S'install avec le package Python : Pygments, un environnement venv est recommandé
+\usepackage{minted}
+
+% Load the svg package in your preamble (inkscapelatex=false prevents Inkscape 
+% from altering fonts inside logos
+\usepackage[inkscapelatex=false]{svg}
 
 % Pour le tableau dynamique
 \usepackage{tabularx}
@@ -96,3 +100,144 @@
 %----------------------------------------------------------------------------------------
 %	TITLE PAGE
 %----------------------------------------------------------------------------------------
+
+\title[AI at scale]{Deploying AI with Ray on TPUs}
+\subtitle{My-subtitle} % TODO
+
+\author[Aurélien et al.]{ % TODO
+    Aurélien\inst{1} \and 
+    Second Author \inst{1} \and 
+    Third Author \inst{1}}
+\institute[Université Paris 8]{\inst{1} Université Paris 8}
+
+\date{\today}
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}
+\frametitle{Table of contents} % Table of contents slide, comment this block out to remove it
+\tableofcontents % Throughout your presentation, if you choose to use \section{} and \subsection{} commands, these will automatically be printed on this slide as an overview of your presentation
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\section{Introduction}
+
+\begin{frame}{Introduction}
+    Goal, our roles, devops, ml, etc % TODO
+    Why did we went for devops :
+        - why Ray
+        - why Google TPUs 
+        - why terraform
+        - why Distrobox 
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%	Use Distrobox to create a dev environment
+%----------------------------------------------------------------------------------------
+
+\section{DevOps} % TODO
+\subsection{Distrobox}
+
+\begin{frame}{DevOps}{Distrobox}
+
+    \begin{columns}[onlytextwidth,T]
+		\column{\dimexpr\linewidth-30mm-5mm}
+
+    What is container ? (Define how it differs from a VM)
+    Used to create a container (on top of podman of docker, can 
+    be see with a dry run (cf. annexes distrobox dry run))
+    distrobox assemble create --file distrobox.ini --dry-run 
+        % - Creating ray-tpu-dev...
+        % podman create 
+        % --hostname "fedora"
+        % --name "ray-tpu-dev"
+        % --privileged
+        % --security-opt label=disable
+        % --security-opt apparmor=unconfined
+        % --pids-limit=-1
+        % --user root:root
+        % --ipc host
+        % --network host
+        % --pid host
+        % --label "manager=distrobox"
+        % --label "distrobox.unshare_groups=0"
+        % --env "SHELL=bash"
+        % --env "HOME=/home/zg"
+        % --env "container=podman"
+        % --env "TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo"
+        % --env "CONTAINER_ID=ray-tpu-dev"
+        % --volume /tmp:/tmp:rslave
+        % --volume "/usr/bin/distrobox-init":/usr/bin/entrypoint:ro
+        % --volume "/usr/bin/distrobox-export":/usr/bin/distrobox-export:ro
+        % --volume "/usr/bin/distrobox-host-exec":/usr/bin/distrobox-host-exec:ro
+        % --volume "/home/zg":"/home/zg":rslave
+        % --volume /:/run/host/:rslave
+        % --volume /dev:/dev:rslave
+        % --volume /sys:/sys:rslave
+        % --volume /dev/pts
+        % --volume /dev/null:/dev/ptmx
+        % --volume /sys/fs/selinux
+        % --volume /var/log/journal
+        % --volume /run/user/1000:/run/user/1000:rslave
+        % --volume /etc/hosts:/etc/hosts:ro
+        % --volume /etc/resolv.conf:/etc/resolv.conf:ro
+        % --volume /etc/hostname:/etc/hostname:ro
+        % --runtime=crun
+        % --annotation run.oci.keep_original_groups=1
+        % --ulimit host
+        % --userns keep-id:size=65536
+
+        % --volume /dev/null:/run/.distrobox.rootless:ro
+        % --entrypoint /usr/bin/entrypoint
+        % ubuntu:24.04
+        % --verbose
+        % --name "zg"
+        % --user 1000
+        % --group 1000
+        % --home "/home/zg"
+        % --init "0"
+        % --nvidia "0"
+        % --pre-init-hooks ": ;  export DEBIAN_FRONTEND=noninteractive CLOUDSDK_SKIP_PY_COMPILATION=1; apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg wget;  curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/cloud.google.gpg && echo 'deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main' > /etc/apt/sources.list.d/google-cloud-sdk.list;  wget -qO- https://apt.releases.hashicorp.com/gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg && echo 'deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com noble main' > /etc/apt/sources.list.d/hashicorp.list;  wget -qO- https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/vscodium-archive-keyring.gpg && printf 'Types: deb\nURIs: https://download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg\n' > /etc/apt/sources.list.d/vscodium.sources;  apt-get update;"
+        % --additional-packages "  git unzip jq gettext-base openssh-client python3 python3-pip python3-venv python3-pygments google-cloud-cli google-cloud-cli-gke-gcloud-auth-plugin kubectl terraform texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-bibtex-extra texlive-lang-french biber latexmk lmodern codium"
+        % -- ': ;  python3 -m venv /opt/ray-env && /opt/ray-env/bin/pip install --no-cache-dir --upgrade pip "ray[default]>=2.58.0" pytest;  ln -sf /opt/ray-env/bin/ray /usr/local/bin/ray && ln -sf /opt/ray-env/bin/pytest /usr/local/bin/pytest;  ln -sf /usr/bin/distrobox-host-exec /usr/local/bin/podman;'
+    Allow our dev teams to share all the same cli tools by defining 
+    them under the .ini file (instead of having all developers to 
+    install them manually + binaries now run inside the containers 
+    and not on the host + all files created are shared with the host)
+
+		\column{30mm}
+		\includesvg[width=30mm]{images/distrobox_logo.svg}
+
+    \end{columns}
+
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%	To conclude
+%----------------------------------------------------------------------------------------
+
+\section{Conclusion} % TODO
+% \subsection{Distrobox}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item You've now seen how to deploy models on Ray 
+        \item You've now seen how tools such as distrobox, terraform, 
+        google cloud plateform
+        \item You've now seen how to scale PyTorch code 
+        \item You've now seen how to predict accurately ... using AI
+    \end{itemize}
+\end{frame}
+
+\end{document}

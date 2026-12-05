@@ -1,1 +1,5 @@
 .directory
+/docs/Slides/*
+!/docs/Slides/images
+!/docs/Slides/presentation.tex
+!/docs/Slides/presentation.pdf
