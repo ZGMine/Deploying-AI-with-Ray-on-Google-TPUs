@@ -97,6 +97,8 @@
 % Pour les liens
 \usepackage{hyperref}
 
+% TODO = things to review before final submit
+
 %----------------------------------------------------------------------------------------
 %	TITLE PAGE
 %----------------------------------------------------------------------------------------
@@ -154,67 +156,68 @@
     \begin{columns}[onlytextwidth,T]
 		\column{\dimexpr\linewidth-30mm-5mm}
 
-    What is container ? (Define how it differs from a VM)
-    Used to create a container (on top of podman of docker, can 
-    be see with a dry run (cf. annexes distrobox dry run))
-    distrobox assemble create --file distrobox.ini --dry-run 
-        % - Creating ray-tpu-dev...
-        % podman create 
-        % --hostname "fedora"
-        % --name "ray-tpu-dev"
-        % --privileged
-        % --security-opt label=disable
-        % --security-opt apparmor=unconfined
-        % --pids-limit=-1
-        % --user root:root
-        % --ipc host
-        % --network host
-        % --pid host
-        % --label "manager=distrobox"
-        % --label "distrobox.unshare_groups=0"
-        % --env "SHELL=bash"
-        % --env "HOME=/home/zg"
-        % --env "container=podman"
-        % --env "TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo"
-        % --env "CONTAINER_ID=ray-tpu-dev"
-        % --volume /tmp:/tmp:rslave
-        % --volume "/usr/bin/distrobox-init":/usr/bin/entrypoint:ro
-        % --volume "/usr/bin/distrobox-export":/usr/bin/distrobox-export:ro
-        % --volume "/usr/bin/distrobox-host-exec":/usr/bin/distrobox-host-exec:ro
-        % --volume "/home/zg":"/home/zg":rslave
-        % --volume /:/run/host/:rslave
-        % --volume /dev:/dev:rslave
-        % --volume /sys:/sys:rslave
-        % --volume /dev/pts
-        % --volume /dev/null:/dev/ptmx
-        % --volume /sys/fs/selinux
-        % --volume /var/log/journal
-        % --volume /run/user/1000:/run/user/1000:rslave
-        % --volume /etc/hosts:/etc/hosts:ro
-        % --volume /etc/resolv.conf:/etc/resolv.conf:ro
-        % --volume /etc/hostname:/etc/hostname:ro
-        % --runtime=crun
-        % --annotation run.oci.keep_original_groups=1
-        % --ulimit host
-        % --userns keep-id:size=65536
+            What is container ? (Define how it differs from a VM)
+            Used to create a container (on top of podman of docker, can 
+            be see with a dry run (cf. annexes distrobox dry run))
+            distrobox assemble create --file distrobox.ini --dry-run 
+                % - Creating ray-tpu-dev...
+                % podman create 
+                % --hostname "fedora"
+                % --name "ray-tpu-dev"
+                % --privileged
+                % --security-opt label=disable
+                % --security-opt apparmor=unconfined
+                % --pids-limit=-1
+                % --user root:root
+                % --ipc host
+                % --network host
+                % --pid host
+                % --label "manager=distrobox"
+                % --label "distrobox.unshare_groups=0"
+                % --env "SHELL=bash"
+                % --env "HOME=/home/zg"
+                % --env "container=podman"
+                % --env "TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo"
+                % --env "CONTAINER_ID=ray-tpu-dev"
+                % --volume /tmp:/tmp:rslave
+                % --volume "/usr/bin/distrobox-init":/usr/bin/entrypoint:ro
+                % --volume "/usr/bin/distrobox-export":/usr/bin/distrobox-export:ro
+                % --volume "/usr/bin/distrobox-host-exec":/usr/bin/distrobox-host-exec:ro
+                % --volume "/home/zg":"/home/zg":rslave
+                % --volume /:/run/host/:rslave
+                % --volume /dev:/dev:rslave
+                % --volume /sys:/sys:rslave
+                % --volume /dev/pts
+                % --volume /dev/null:/dev/ptmx
+                % --volume /sys/fs/selinux
+                % --volume /var/log/journal
+                % --volume /run/user/1000:/run/user/1000:rslave
+                % --volume /etc/hosts:/etc/hosts:ro
+                % --volume /etc/resolv.conf:/etc/resolv.conf:ro
+                % --volume /etc/hostname:/etc/hostname:ro
+                % --runtime=crun
+                % --annotation run.oci.keep_original_groups=1
+                % --ulimit host
+                % --userns keep-id:size=65536
 
-        % --volume /dev/null:/run/.distrobox.rootless:ro
-        % --entrypoint /usr/bin/entrypoint
-        % ubuntu:24.04
-        % --verbose
-        % --name "zg"
-        % --user 1000
-        % --group 1000
-        % --home "/home/zg"
-        % --init "0"
-        % --nvidia "0"
-        % --pre-init-hooks ": ;  export DEBIAN_FRONTEND=noninteractive CLOUDSDK_SKIP_PY_COMPILATION=1; apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg wget;  curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/cloud.google.gpg && echo 'deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main' > /etc/apt/sources.list.d/google-cloud-sdk.list;  wget -qO- https://apt.releases.hashicorp.com/gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg && echo 'deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com noble main' > /etc/apt/sources.list.d/hashicorp.list;  wget -qO- https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/vscodium-archive-keyring.gpg && printf 'Types: deb\nURIs: https://download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg\n' > /etc/apt/sources.list.d/vscodium.sources;  apt-get update;"
-        % --additional-packages "  git unzip jq gettext-base openssh-client python3 python3-pip python3-venv python3-pygments google-cloud-cli google-cloud-cli-gke-gcloud-auth-plugin kubectl terraform texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-bibtex-extra texlive-lang-french biber latexmk lmodern codium"
-        % -- ': ;  python3 -m venv /opt/ray-env && /opt/ray-env/bin/pip install --no-cache-dir --upgrade pip "ray[default]>=2.58.0" pytest;  ln -sf /opt/ray-env/bin/ray /usr/local/bin/ray && ln -sf /opt/ray-env/bin/pytest /usr/local/bin/pytest;  ln -sf /usr/bin/distrobox-host-exec /usr/local/bin/podman;'
-    Allow our dev teams to share all the same cli tools by defining 
-    them under the .ini file (instead of having all developers to 
-    install them manually + binaries now run inside the containers 
-    and not on the host + all files created are shared with the host)
+                % --volume /dev/null:/run/.distrobox.rootless:ro
+                % --entrypoint /usr/bin/entrypoint
+                % ubuntu:24.04
+                % --verbose
+                % --name "zg"
+                % --user 1000
+                % --group 1000
+                % --home "/home/zg"
+                % --init "0"
+                % --nvidia "0"
+                % --pre-init-hooks ": ;  export DEBIAN_FRONTEND=noninteractive CLOUDSDK_SKIP_PY_COMPILATION=1; apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg wget;  curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/cloud.google.gpg && echo 'deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main' > /etc/apt/sources.list.d/google-cloud-sdk.list;  wget -qO- https://apt.releases.hashicorp.com/gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg && echo 'deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com noble main' > /etc/apt/sources.list.d/hashicorp.list;  wget -qO- https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/vscodium-archive-keyring.gpg && printf 'Types: deb\nURIs: https://download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg\n' > /etc/apt/sources.list.d/vscodium.sources;  apt-get update;"
+                % --additional-packages "  git unzip jq gettext-base openssh-client python3 python3-pip python3-venv python3-pygments google-cloud-cli google-cloud-cli-gke-gcloud-auth-plugin kubectl terraform texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-bibtex-extra texlive-lang-french biber latexmk lmodern codium"
+                % -- ': ;  python3 -m venv /opt/ray-env && /opt/ray-env/bin/pip install --no-cache-dir --upgrade pip "ray[default]>=2.58.0" pytest;  ln -sf /opt/ray-env/bin/ray /usr/local/bin/ray && ln -sf /opt/ray-env/bin/pytest /usr/local/bin/pytest;  ln -sf /usr/bin/distrobox-host-exec /usr/local/bin/podman;'
+
+            Allow our dev teams to share all the same cli tools by defining 
+            them under the .ini file (instead of having all developers to 
+            install them manually + binaries now run inside the containers 
+            and not on the host + all files created are shared with the host)
 
 		\column{30mm}
 		\includesvg[width=30mm]{images/distrobox_logo.svg}
@@ -228,7 +231,6 @@
 %----------------------------------------------------------------------------------------
 
 \section{Conclusion} % TODO
-% \subsection{Distrobox}
 
 \begin{frame}{Conclusion}
     \begin{itemize}
@@ -238,6 +240,483 @@
         \item You've now seen how to scale PyTorch code 
         \item You've now seen how to predict accurately ... using AI
     \end{itemize}
+\end{frame}
+
+%========================================================================================
+%   15 EXAMPLE FRAMES (TEMPLATES & COMPLEX COMBOS TO REUSE IN YOUR PRESENTATION)
+%   Note: Every frame with `minted` code MUST use `[fragile]`.
+%   Tip for Introduction <-> Annexe links:
+%     Add `[label=intro]` to `\begin{frame}[label=intro]{Introduction}` and jump with:
+%     `\hyperlink{annexe-dryrun}{\beamergotobutton{See Annexe A}}`
+%     and return from any Annexe with:
+%     `\hyperlink{intro}{\beamerreturnbutton{Back to Introduction}}`
+%========================================================================================
+
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 1: Columns + Real SVG Figure/Caption/Label + Itemize + Green Block + Link
+%----------------------------------------------------------------------------------------
+
+% \section{Examples: DevOps \& Cloud}
+% \subsection{Distrobox}
+
+\begin{frame}[label=ex-distrobox]{DevOps}{Distrobox}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.62\textwidth}
+            \begin{itemize}
+                \item \textbf{Single Environment:} One \texttt{distrobox.ini} on a standard \texttt{ubuntu:24.04} image—no \texttt{flake.nix} needed.
+                \item \textbf{Tight Host Integration:} Shares \texttt{\$HOME}, SSH keys, and GUI apps (VSCodium) seamlessly.
+                \item \textbf{Official Docs:} \href{https://distrobox.it/}{\texttt{distrobox.it}}
+            \end{itemize}
+            \vspace{0.2cm}
+            \begin{exampleblock}{Team Benefit (Green Block)}
+                Works identically on Ubuntu, Fedora, and Windows (WSL2 + WSLg) with zero host drift.
+            \end{exampleblock}
+            \vspace{0.15cm}
+            \hyperlink{annexe-dryrun}{\beamergotobutton{See Dry-Run in Annexe A}}
+
+        \column{0.34\textwidth}
+            \begin{figure}
+                \centering
+                \includesvg[width=0.85\linewidth]{images/distrobox_logo.svg}
+                \caption{Distrobox container wrapper over Podman.}
+                \label{fig:ex-distrobox}
+            \end{figure}
+    \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 2: Minted Bash/CLI Code + Blue Block + Red AlertBlock in Columns
+%----------------------------------------------------------------------------------------
+% \subsection{Container CLI}
+
+\begin{frame}[fragile]{DevOps}{Distrobox CLI \& Assemble}
+    \begin{minted}[frame=lines, fontsize=\scriptsize]{bash}
+# Preview container creation without side effects
+distrobox assemble create --file distrobox.ini --dry-run
+
+# Create and enter the single team workspace
+distrobox assemble create --file distrobox.ini
+distrobox enter ray-tpu-dev
+    \end{minted}
+    \vspace{0.2cm}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.48\textwidth}
+            \begin{block}{Key Concept (Blue Block)}
+                \texttt{distrobox assemble} declaratively builds the container from \texttt{distrobox.ini}.
+            \end{block}
+        \column{0.48\textwidth}
+            \begin{alertblock}{Watch Out (Red Block)}
+                Always run \texttt{--dry-run} first when editing \texttt{pre\_init\_hooks} to verify shell quoting.
+            \end{alertblock}
+    \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 3: Enumerate + GCP Logo Figure + Green Block + Real URLs
+%----------------------------------------------------------------------------------------
+% \subsection{GCP Onboarding}
+
+\begin{frame}[label=ex-gcp]{Cloud}{GCP Free Credits \& Setup}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.64\textwidth}
+            \begin{enumerate}
+                \item Claim \$300 free credits at \href{https://console.cloud.google.com/freetrial}{\texttt{console.cloud.google.com/freetrial}}.
+                \item Review limits on \href{https://cloud.google.com/free}{\texttt{cloud.google.com/free}}.
+                \item Set a billing budget alert before provisioning any TPU slice.
+                \item Verify \texttt{tpu\_family:CT6E} quota in \texttt{europe-west4-a}.
+            \end{enumerate}
+            \vspace{0.15cm}
+            \begin{exampleblock}{Cost Optimization Tip}
+                Enable \textbf{Spot VMs} (\texttt{spot = true}) to cut TPU v6e costs by up to 60--70\%.
+            \end{exampleblock}
+
+        \column{0.32\textwidth}
+            \begin{figure}
+                \centering
+                \IfFileExists{images/gcp_logo.svg}{%
+                    \includesvg[width=0.85\linewidth]{images/gcp_logo.svg}%
+                }{%
+                    \fbox{\parbox[c][20mm][c]{0.85\linewidth}{\centering\scriptsize Place SVG at:\\\texttt{images/gcp\_logo.svg}}}%
+                }
+                \caption{Google Cloud Platform isolated per-member projects.}
+                \label{fig:ex-gcp}
+            \end{figure}
+    \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 4: Minted Terraform (HCL) Code + Blue & Red Blocks
+%----------------------------------------------------------------------------------------
+% \subsection{Terraform IaC}
+
+\begin{frame}[fragile]{Cloud}{Terraform for 2-Host TPU v6e}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.58\textwidth}
+            \begin{minted}[frame=lines, fontsize=\tiny]{terraform}
+resource "google_container_node_pool" "tpu_v6e" {
+  name               = "tpu-v6e-2x4-pool"
+  cluster            = google_container_cluster.ray.id
+  location           = var.zone
+  initial_node_count = 2 # 2 hosts = 8 chips
+
+  node_config {
+    machine_type = "ct6e-standard-4t"
+    spot         = var.use_spot
+  }
+
+  placement_policy {
+    type         = "COMPACT"
+    tpu_topology = "2x4"
+  }
+}
+            \end{minted}
+
+        \column{0.39\textwidth}
+            \begin{block}{Reproducibility}
+                Every teammate provisions the exact same 2-host TPU v6e slice (\href{https://developer.hashicorp.com/terraform/install}{\texttt{Terraform Docs}}).
+            \end{block}
+            \vspace{0.15cm}
+            \begin{alertblock}{Mandatory Teardown}
+                Always run \texttt{terraform destroy} after experiments to protect free credits!
+            \end{alertblock}
+    \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 5: Kubernetes Logo Figure + Compact Table + Blue Block + URL
+%----------------------------------------------------------------------------------------
+% \subsection{GKE \& KubeRay}
+
+\begin{frame}{Cloud}{Kubernetes \& KubeRay on GKE}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.30\textwidth}
+            \begin{figure}
+                \centering
+                \IfFileExists{images/kubernetes_logo.svg}{%
+                    \includesvg[width=0.85\linewidth]{images/kubernetes_logo.svg}%
+                }{%
+                    \fbox{\parbox[c][20mm][c]{0.85\linewidth}{\centering\scriptsize Place SVG at:\\\texttt{images/kubernetes\_logo.svg}}}%
+                }
+                \caption{GKE + KubeRay Operator.}
+                \label{fig:ex-k8s}
+            \end{figure}
+
+        \column{0.66\textwidth}
+            \begin{table}
+                \centering
+                \scriptsize
+                \begin{tabularx}{\linewidth}{lX}
+                    \toprule
+                    \textbf{Component} & \textbf{Role in Our Cluster} \\
+                    \midrule
+                    \textbf{GKE RayOperator} & Managed KubeRay CRD controller \\
+                    \textbf{TPU Webhook} & Injects \texttt{TPU\_WORKER\_HOSTNAMES} \& topology \\
+                    \textbf{GCS Bucket} & Shared multi-host checkpoint storage \\
+                    \bottomrule
+                \end{tabularx}
+                \caption{Core GKE control-plane services for multi-host TPUs.}
+                \label{tab:ex-gke}
+            \end{table}
+            \begin{block}{Official GKE Tutorial}
+                See \href{https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/kuberay-trillium}{\texttt{KubeRay on TPU Trillium}}.
+            \end{block}
+    \end{columns}
+\end{frame}
+
+%========================================================================================
+
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 6: Ray Logo Figure + Enumerate + Blue & Green Blocks + Annexe Link
+%----------------------------------------------------------------------------------------
+% \section{Examples: Ray \& PyTorch on TPUs}
+% \subsection{Ray Ecosystem}
+
+\begin{frame}[label=ex-ray]{AI Stack}{Ray Unified Compute Plane}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.30\textwidth}
+            \begin{figure}
+                \centering
+                \IfFileExists{images/ray_logo.svg}{%
+                    \includesvg[width=0.85\linewidth]{images/ray_logo.svg}%
+                }{%
+                    \fbox{\parbox[c][20mm][c]{0.85\linewidth}{\centering\scriptsize Place SVG at:\\\texttt{images/ray\_logo.svg}}}%
+                }
+                \caption{Ray AI Libraries (\href{https://docs.ray.io/en/latest/ray-overview/index.html}{\texttt{docs.ray.io}}).}
+                \label{fig:ex-ray}
+            \end{figure}
+
+        \column{0.66\textwidth}
+            \begin{enumerate}
+                \item \textbf{Ray Data:} Streaming CPU preprocessing \& prefetching.
+                \item \textbf{Ray Train:} Gang-scheduled multi-host training.
+                \item \textbf{Ray Tune:} Distributed hyperparameter search.
+                \item \textbf{Ray Serve:} Low-latency online model inference.
+            \end{enumerate}
+            \begin{exampleblock}{Slice-Aware Scheduling}
+                \texttt{SlicePlacementGroup} reserves intact physical TPU slices over ICI.
+            \end{exampleblock}
+            \vspace{0.1cm}
+            \hyperlink{annexe-tpu-specs}{\beamergotobutton{See TPU v6e Specs (Annexe B)}}
+    \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 7: PyTorch Logo Figure + Itemize + Minted Python Code + URLs
+%----------------------------------------------------------------------------------------
+% \subsection{PyTorch \& TorchTPU}
+
+\begin{frame}[fragile]{AI Stack}{PyTorch \& Native TorchTPU}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.28\textwidth}
+            \begin{figure}
+                \centering
+                \IfFileExists{images/pytorch_logo.svg}{%
+                    \includesvg[width=0.85\linewidth]{images/pytorch_logo.svg}%
+                }{%
+                    \fbox{\parbox[c][18mm][c]{0.85\linewidth}{\centering\scriptsize Place SVG at:\\\texttt{images/pytorch\_logo.svg}}}%
+                }
+                \caption{PyTorch + TorchTPU.}
+                \label{fig:ex-pytorch}
+            \end{figure}
+
+        \column{0.68\textwidth}
+            \begin{itemize}
+                \item \textbf{TorchTPU} (\href{https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu}{\texttt{docs.cloud.google.com/tpu}}) replaces deprecated PyTorch/XLA.
+                \item Native \texttt{torch.device("tpu")}, eager mode, \texttt{torch.compile(backend="tpu")}, and \texttt{tpu\_dist} collectives.
+            \end{itemize}
+    \end{columns}
+    \vspace{0.15cm}
+    \begin{minted}[frame=lines, fontsize=\scriptsize]{python}
+import torch, torch_tpu  # Registers native "tpu" device & "tpu_dist"
+device = torch.device("tpu")
+x = torch.randn((4, 4), dtype=torch.bfloat16, device=device)
+y = torch.matmul(x, x.T).cpu()
+    \end{minted}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 8: Minted Python (Ray Train TorchTrainer) + Green Block
+%----------------------------------------------------------------------------------------
+% \subsection{Distributed Training}
+
+\begin{frame}[fragile]{Distributed Training}{2-Host Ray Train Pipeline}
+    \begin{minted}[frame=lines, fontsize=\scriptsize]{python}
+from ray.train import RunConfig, ScalingConfig
+from ray.train.torch import TorchConfig, TorchTrainer
+
+trainer = TorchTrainer(
+    train_loop_per_worker=train_func,
+    datasets={"train": train_ds},
+    torch_config=TorchConfig(backend="tpu_dist"),
+    scaling_config=ScalingConfig(
+        use_tpu=True, num_workers=8, topology="2x4",
+        accelerator_type="TPU-V6E", resources_per_worker={"TPU": 1},
+    ),
+    run_config=RunConfig(storage_path="gs://my-bucket/runs"),
+)
+result = trainer.fit()
+    \end{minted}
+    \begin{exampleblock}{Automatic Multi-Host Coordination}
+        Ray spawns 8 workers across 2 hosts, binds 1 TPU chip per rank, initializes \texttt{tpu\_dist} over ICI, and syncs checkpoints to GCS.
+    \end{exampleblock}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 9: Triple-Block Combo (Blue + Green + Red) + Real URLs
+%----------------------------------------------------------------------------------------
+% \subsection{Preprocessing \& Monitoring}
+
+\begin{frame}{Distributed Training}{Ray Data \& 4-Layer Monitoring}
+    \begin{block}{1. Streaming Preprocessing (Ray Data)}
+        Decouple CPU ETL (\texttt{.map\_batches}) from TPU training via \texttt{iter\_torch\_batches(prefetch\_batches=4)} (\href{https://docs.ray.io/en/latest/data/index.html}{\texttt{Ray Data Docs}}).
+    \end{block}
+    \vspace{0.1cm}
+    \begin{exampleblock}{2. Observability Stack}
+        \textbf{Ray Dashboard} (\texttt{:8265}) + \textbf{Grafana} (Data Ingestion panels) + \textbf{Cloud Monitoring} (\href{https://docs.cloud.google.com/tpu/docs/monitor-tpu}{\texttt{AI Telemetry Collector}}) + \textbf{XProf}.
+    \end{exampleblock}
+    \vspace{0.1cm}
+    \begin{alertblock}{3. Common Bottlenecks to Avoid}
+        Never place heavy transforms in \texttt{collate\_fn}, and never checkpoint to local disk in multi-host runs (always use \texttt{gs://}).
+    \end{alertblock}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 10: Full-Width Comparison Table + Green Block + Annexe Link
+%----------------------------------------------------------------------------------------
+% \subsection{Ray vs. Native PyTorch}
+
+\begin{frame}[label=ex-bench]{Benchmarks}{Ray Train vs. Native PyTorch}
+    \begin{table}
+        \centering
+        \scriptsize
+        \begin{tabularx}{\textwidth}{lXX}
+            \toprule
+            \textbf{Criterion} & \textbf{Native \texttt{torchrun}} & \textbf{Ray Train + TorchTPU} \\
+            \midrule
+            \textbf{Collectives} & \texttt{torch.distributed} (\texttt{tpu\_dist}) & \textbf{Identical} (\texttt{tpu\_dist} over ICI) \\
+            \textbf{Slice Setup} & Manual env vars / K8s IndexedJob & Automated (\texttt{SlicePlacementGroup}) \\
+            \textbf{Data Ingest} & Local \texttt{DataLoader} on TPU host & Streaming \textbf{Ray Data} across CPUs \\
+            \textbf{Spot Recovery} & Custom restart scripts & Built-in GCS checkpoint resume \\
+            \textbf{MLOps Scope} & Training only & Unified Data $\rightarrow$ Train $\rightarrow$ Serve \\
+            \bottomrule
+        \end{tabularx}
+        \caption{Architectural comparison on a 2-host TPU v6e (\texttt{2x4}) slice.}
+        \label{tab:ex-comparison}
+    \end{table}
+    \begin{exampleblock}{Key Takeaway}
+        Near-zero step-time overhead vs. \texttt{torchrun}, with major gains in orchestration, Spot resilience, and end-to-end serving.
+        \hfill \hyperlink{annexe-bench}{\beamergotobutton{Benchmark Protocol}}
+    \end{exampleblock}
+\end{frame}
+
+%========================================================================================
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 11: Minted YAML/Python Serving + Itemize + Blue Block + URL
+%----------------------------------------------------------------------------------------
+% \section{Examples: Serving \& Hardware Future}
+% \subsection{Ray Serve LLM}
+
+\begin{frame}[fragile]{Serving}{Ray Serve LLM \& vLLM-TorchTPU}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.54\textwidth}
+            \begin{minted}[frame=lines, fontsize=\tiny]{python}
+from ray.serve.llm import LLMConfig, build_openai_app
+
+llm_config = LLMConfig(
+    model_loading_config={"model_id": "google/gemma-4-26B-A4B-it"},
+    accelerator_type="TPU-V6E",
+    accelerator_config={"kind": "tpu", "topology": "2x4"},
+    engine_kwargs={
+        "tensor_parallel_size": 8,
+        "enable_prefix_caching": True,
+    },
+)
+app = build_openai_app({"llm_configs": [llm_config]})
+            \end{minted}
+
+        \column{0.43\textwidth}
+            \begin{itemize}
+                \item OpenAI-compatible \texttt{/v1/chat/completions} API on port \texttt{8000}.
+                \item Prefix-aware routing \& direct token streaming.
+                \item Whole-slice replica autoscaling.
+            \end{itemize}
+            \begin{block}{Official Guide}
+                \href{https://docs.cloud.google.com/kubernetes-engine/docs/tutorials/serve-llm-tpu-ray-torchtpu}{\texttt{Serve LLMs on TPUs}}
+            \end{block}
+    \end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 12: Hardware Figure + Blue & Green Blocks (TPUs & Taalas) + Real URLs
+%----------------------------------------------------------------------------------------
+% \subsection{Specialized Silicon}
+
+\begin{frame}{Hardware Future}{Google TPUs \& Taalas ASICs}
+    \begin{columns}[onlytextwidth,T]
+        \column{0.34\textwidth}
+            \begin{figure}
+                \centering
+                \IfFileExists{images/tpu_logo.svg}{%
+                    \includesvg[width=0.85\linewidth]{images/tpu_logo.svg}%
+                }{%
+                    \fbox{\parbox[c][20mm][c]{0.85\linewidth}{\centering\scriptsize Place SVG at:\\\texttt{images/tpu\_logo.svg}}}%
+                }
+                \caption{Specialized AI ASICs vs. general-purpose CPUs/GPUs.}
+                \label{fig:ex-tpu}
+            \end{figure}
+
+        \column{0.62\textwidth}
+            \begin{block}{Google Cloud TPU v6e (Trillium)}
+                Systolic-array MXUs + 1,638 GBps HBM + 800 GBps ICI per chip (\href{https://docs.cloud.google.com/compute/docs/tpus/tpu-machines}{\texttt{TPU Machines}}).
+            \end{block}
+            \vspace{0.15cm}
+            \begin{exampleblock}{Extreme Custom Silicon: Taalas}
+                \href{https://taalas.com/}{\textbf{Taalas}} hardwires AI models directly into silicon (\textit{"The Model is The Computer"}), demoed live at \href{https://chatjimmy.ai/}{\texttt{chatjimmy.ai}}.
+            \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+%========================================================================================
+%   ANNEXES (SCIENTIFIC-PAPER STYLE APPENDIX WITH BIDIRECTIONAL FRAME LINKS)
+%========================================================================================
+\appendix
+\section*{Annexes}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 13 (ANNEXE A): Minted Dry-Run Output + Blue Block + Return Buttons
+%----------------------------------------------------------------------------------------
+\begin{frame}[fragile, label=annexe-dryrun]{Annexe A}{Distrobox Dry-Run Inspection}
+    \begin{minted}[frame=lines, fontsize=\tiny]{bash}
+$ distrobox assemble create --file distrobox.ini --dry-run
+podman create --name "ray-tpu-dev" --privileged --network host \
+  --ipc host --pid host --userns keep-id:size=65536 \
+  --volume "$HOME":"$HOME":rslave \
+  --volume /:/run/host/:rslave \
+  ubuntu:24.04 ...
+    \end{minted}
+    \vspace{0.15cm}
+    \begin{block}{Why This Matters}
+        \texttt{--userns keep-id} preserves file ownership between host and container, while \texttt{--network host} lets \texttt{kubectl port-forward} work seamlessly.
+    \end{block}
+    \vfill
+    \hyperlink{ex-distrobox}{\beamerreturnbutton{Back to Distrobox Slide}}
+    \hfill
+    \hyperlink{annexe-bench}{\beamergotobutton{Go to Annexe Index}}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 14 (ANNEXE B): TPU Hardware Specs Table + Red AlertBlock + Return Buttons
+%----------------------------------------------------------------------------------------
+\begin{frame}[label=annexe-tpu-specs]{Annexe B}{Cloud TPU Hardware Specifications}
+    \begin{table}
+        \centering
+        \scriptsize
+        \begin{tabularx}{\textwidth}{lXXX}
+            \toprule
+            \textbf{Specification} & \textbf{TPU v5p} & \textbf{TPU v6e (Ours)} & \textbf{TPU7x (Ironwood)} \\
+            \midrule
+            \textbf{BF16 Peak / Chip} & 459 TFLOPs & \textbf{918 TFLOPs} & 2,307 TFLOPs \\
+            \textbf{HBM / Chip} & 95 GiB & \textbf{32 GiB} & 192 GiB \\
+            \textbf{HBM Bandwidth} & 2,765 GBps & \textbf{1,638 GBps} & 7,380 GBps \\
+            \textbf{Bidirectional ICI} & 1,200 GBps & \textbf{800 GBps} & 1,200 GBps \\
+            \textbf{2-Host Slice} & \texttt{2x2x2} (8 chips) & \textbf{\texttt{2x4} (8 chips)} & \texttt{2x2x2} (8 chips) \\
+            \bottomrule
+        \end{tabularx}
+        \caption{Official Cloud TPU specifications (\href{https://docs.cloud.google.com/compute/docs/tpus/tpu-machines}{\texttt{GCP Docs}}).}
+        \label{tab:annexe-tpu}
+    \end{table}
+    \begin{alertblock}{Quota \& Availability Reminder}
+        TPU v6e is available in \texttt{europe-west4-a}, \texttt{us-east5-a/b}, and \texttt{us-central1-b}.
+    \end{alertblock}
+    \vfill
+    \hyperlink{ex-ray}{\beamerreturnbutton{Back to Ray Slide}}
+    \hfill
+    \hyperlink{annexe-bench}{\beamergotobutton{Go to Annexe Index}}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%   EXAMPLE FRAME 15 (ANNEXE C): Benchmark Protocol + Scientific Navigation Hub
+%----------------------------------------------------------------------------------------
+\begin{frame}[label=annexe-bench]{Annexe C}{Benchmark Protocol \& Navigation Hub}
+    \begin{enumerate}
+        \item \textbf{Cold-Start Time:} Provisioning + worker rendezvous latency.
+        \item \textbf{Throughput \& Latency:} \texttt{tokens/s} and p50/p99 \texttt{ms/step}.
+        \item \textbf{Hardware Efficiency:} TPU Duty Cycle \& TensorCore Utilization (\%).
+        \item \textbf{Ingest Overhead:} Exposed data loading time (\texttt{ms/batch}).
+        \item \textbf{Fault Tolerance:} Spot preemption recovery time to active step.
+    \end{enumerate}
+    \vspace{0.15cm}
+    \begin{exampleblock}{Quick Navigation Hub (Frame-to-Frame Links)}
+        \hyperlink{ex-distrobox}{\beamerreturnbutton{Distrobox}} \quad
+        \hyperlink{ex-gcp}{\beamerreturnbutton{GCP}} \quad
+        \hyperlink{ex-ray}{\beamerreturnbutton{Ray}} \quad
+        \hyperlink{ex-bench}{\beamerreturnbutton{Comparison}} \quad
+        \hyperlink{annexe-dryrun}{\beamergotobutton{Annexe A}} \quad
+        \hyperlink{annexe-tpu-specs}{\beamergotobutton{Annexe B}}
+    \end{exampleblock}
 \end{frame}
 
 \end{document}
