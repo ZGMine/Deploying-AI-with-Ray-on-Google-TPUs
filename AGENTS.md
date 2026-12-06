@@ -91,32 +91,34 @@ To guarantee every teammate has the **exact same toolchain and editor** (`gcloud
 All project CLI tools, Python dependencies, and VSCodium live inside a **single** Distrobox (`ray-tpu-dev`). When creating `distrobox.ini` at the repository root, use this exact manifest:
 
 ```ini
-# distrobox.ini — Single team development environment (standard Ubuntu 24.04 image)
+# distrobox.ini — Single team development environment (Ubuntu 24.04)
 [ray-tpu-dev]
 image=ubuntu:24.04
 pull=true
-replace=false
+# replace=false
 start_now=false
 
-# 1. Register official APT repositories (Google Cloud SDK, HashiCorp Terraform, VSCodium) before package install
-pre_init_hooks="export DEBIAN_FRONTEND=noninteractive; apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg wget;"
-pre_init_hooks="curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg && echo 'deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main' > /etc/apt/sources.list.d/google-cloud-sdk.list;"
-pre_init_hooks="wget -qO- https://apt.releases.hashicorp.com/gpg | gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg && echo 'deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com noble main' > /etc/apt/sources.list.d/hashicorp.list;"
-pre_init_hooks="wget -qO- https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --dearmor -o /usr/share/keyrings/vscodium-archive-keyring.gpg && printf 'Types: deb\nURIs: https://download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg\n' > /etc/apt/sources.list.d/vscodium.sources;"
+# 1. Register official APT repositories (Google Cloud CLI, HashiCorp Terraform, VSCodium)
+#    Google Cloud CLI is installed via official APT CLI packages (not the interactive tarball installer).
+pre_init_hooks="export DEBIAN_FRONTEND=noninteractive CLOUDSDK_SKIP_PY_COMPILATION=1; apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gnupg wget;"
+pre_init_hooks="curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/cloud.google.gpg && echo 'deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main' > /etc/apt/sources.list.d/google-cloud-sdk.list;"
+pre_init_hooks="wget -qO- https://apt.releases.hashicorp.com/gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg && echo 'deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com noble main' > /etc/apt/sources.list.d/hashicorp.list;"
+pre_init_hooks="wget -qO- https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg | gpg --batch --yes --dearmor -o /usr/share/keyrings/vscodium-archive-keyring.gpg && printf 'Types: deb\nURIs: https://download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg\n' > /etc/apt/sources.list.d/vscodium.sources;"
 pre_init_hooks="apt-get update;"
 
-# 2. All development, cloud, IaC, and IDE packages declared in one place
-additional_packages="git unzip jq gettext-base openssh-client python3 python3-pip python3-venv"
+# 2. Core CLI, Python, Cloud, IaC, LaTeX (XeLaTeX + Beamer + BibLaTeX/Biber + minted/Pygments), and IDE packages
+additional_packages="git unzip jq gettext-base openssh-client python3 python3-pip python3-venv python3-pygments"
 additional_packages="google-cloud-cli google-cloud-cli-gke-gcloud-auth-plugin kubectl"
 additional_packages="terraform"
+additional_packages="texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-fonts-recommended texlive-bibtex-extra texlive-lang-french biber latexmk lmodern inkscape"
 additional_packages="codium"
 
-# 3. Install Ray CLI into a dedicated venv & forward host podman for building TPU images
-init_hooks="python3 -m venv /opt/ray-env && /opt/ray-env/bin/pip install --no-cache-dir --upgrade pip 'ray[default]>=2.58.0' pytest;"
-init_hooks="ln -sf /opt/ray-env/bin/ray /usr/local/bin/ray && ln -sf /opt/ray-env/bin/pytest /usr/local/bin/pytest;"
-init_hooks="ln -sf /usr/bin/distrobox-host-exec /usr/local/bin/podman;"
+# 3. Install Ray CLI & pytest into a dedicated venv & forward host podman
+# init_hooks="python3 -m venv /opt/ray-env && /opt/ray-env/bin/pip install --no-cache-dir --upgrade pip "ray[default]>=2.58.0" pytest;"
+# init_hooks="ln -sf /opt/ray-env/bin/ray /usr/local/bin/ray && ln -sf /opt/ray-env/bin/pytest /usr/local/bin/pytest;"
+# init_hooks="ln -sf /usr/bin/distrobox-host-exec /usr/local/bin/podman;"
 
-# 4. Export VSCodium so it can also be launched from your desktop app menu
+# 4. Export VSCodium so it can also be launched from your host application menu
 exported_apps="codium"
 ```
 
@@ -140,7 +142,7 @@ codium .
 
 To rebuild from scratch after updating `distrobox.ini`:
 ```bash
-distrobox assemble create --file distrobox.ini --replace
+distrobox assemble create --replace --file distrobox.ini
 ```
 
 ---
